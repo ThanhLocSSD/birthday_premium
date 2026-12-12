@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#080808">
+  <meta name="description" content="A premium birthday experience in black and gold.">
+  <title>Birthday HA BAO THY| Premium Experience Of LC To You</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Manrope:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r152/three.min.js" defer></script>
+  <script src="{{ url_for('static', filename='js/main.js') }}" defer></script>
+</head>
+<body>
+  <div class="loader" id="loader">
+    <div class="loader-mark">LC<span>.</span></div>
+    <div class="loader-line"><i></i></div>
+    <p>FOR READY TO NGUYEN HA BAO THY</p>
+  </div>
+
+  <canvas id="space-canvas" aria-hidden="true"></canvas>
+  <div class="grain" aria-hidden="true"></div>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
+
+  <header class="topbar">
+    <a class="brand" href="#home" aria-label="Birthday Premium home"><span class="brand-icon">LC</span><span>BIRTHDAY<b>MY FRIEND</b></span></a>
+    <nav>
+      <a href="#story">THE STORY</a>
+      <a href="#celebrate">CELEBRATE</a>
+      <a href="#wish">WISHES</a>
+    </nav>
+    <button class="sound-button" id="soundToggle" type="button" aria-pressed="false">
+      <span class="sound-bars"><i></i><i></i><i></i><i></i></span>
+      <span id="soundLabel">SOUND OFF</span>
+    </button>
+  </header>
+
+  <main>
+    <section class="hero section" id="home">
+      <div class="hero-orbit orbit-one"></div>
+      <div class="hero-orbit orbit-two"></div>
+      <div class="hero-copy">
+        <p class="eyebrow reveal"><span></span> AN EXCLUSIVE CELEBRATION</p>
+        <h1 class="hero-title reveal">A NIGHT<br>TO <em>REMEMBER FOR 12/12/2026</em></h1>
+        <div class="gold-rule reveal"></div>
+        <p class="hero-sub reveal">Tonight, the universe celebrates <strong> NGUYỄN HÀ BẢO THY </strong>.</p>
+        <a class="gold-button reveal" href="#celebrate"><span>ENTER THE EXPERIENCE</span><b>↗</b></a>
+      </div>
+      <div class="hero-side-note">EST. FOR ONE SPECIAL MY FRIEND THY <span>✦</span> 001 / 001</div>
+      <div class="scroll-cue"><span></span> SCROLL TO DISCOVER</div>
+      <div class="hero-stamp"><span>MAKE</span><b>IT</b><span>MAGICAL</span></div>
+    </section>
+
+    <section class="story section" id="story">
+      <div class="section-index">01 <span>/ THE STORY</span></div>
+      <div class="story-layout">
+        <div class="story-heading">
+          <p class="eyebrow reveal">LỜI NÓI  LC MUỐN DÀNH CHO BẠN THY</p>
+          <h2 class="reveal">Some days<br>shine <em>brighter.</em></h2>
+        </div>
+        <div class="story-text reveal">
+          <div class="large-quote">“</div>
+          <p>Hôm nay không chỉ là một ngày đặc biệt của BẠN TÔI . Đây là cột mốc mở ra một hành trình mới 17 bẻ gãy sừng trâu — với những ước mơ lớn lao hơn báo giờ hết, những trải nghiệm đáng nhớ của tuổi này và thật nhiều lý do để mỉm cười,những hạnh phúc sẽ theo đuổi bạn mãi mãi </p>
+          <span class="signature">WITH LOVE  & GORDEN LIGHT </span>
+        </div>
+      </div>
+      <div class="story-number">A NEW CHAPTER <b>✦</b> BEGINS</div>
+    </section>
+
+    <section class="celebrate section" id="celebrate">
+      <div class="section-index">02 <span>/ THE BIRTHDAY</span></div>
+      <div class="celebrate-inner">
+        <p class="eyebrow reveal">THE SPOTLIGHT IS YOURS</p>
+        <h2 class="reveal">HAPPY <em>BIRTHDAY</em></h2>
+        <p class="recipient reveal"> NGUYỄN HÀ BẢO THY </p>
+        <div class="cake-scene reveal" aria-label="Birthday cake illustration">
+          <div class="cake-glow"></div>
+          <div class="flame" id="flame"><i></i></div>
+          <div class="candle"></div>
+          <div class="cake-top"></div>
+          <div class="cake-body"><span></span><span></span><span></span></div>
+          <div class="cake-plate"></div>
+        </div>
+        <p class="cake-hint reveal">MAKE A WISH · ƯỚC MỘT ĐIỀU GÌ ĐÓ ĐI 
+        </p>
+        <button class="gold-button blow-button reveal" id="wishButton" type="button"><span>MAKE A WISH</span><b>✦</b></button>
+        <p class="wish-feedback" id="wishFeedback" aria-live="polite"></p>
+      </div>
+    </section>
+
+    <section class="wish-section section" id="wish">
+      <div class="section-index">03 <span>/ LỜI CHÚC LC COW DÀNH TẶNG BẠN TUẤT HÀ BẢO THY</span></div>
+      <div class="wish-card reveal">
+        <div class="card-corner top-left"></div><div class="card-corner bottom-right"></div>
+        <p class="eyebrow">A GOLDEN WISH</p>
+        <h2>May your next chapter<br>be <em>extraordinary.</em></h2>
+        <p>Chúc  NGUYỄN HÀ BẢO THY  luôn mạnh mẽ để theo đuổi điều mình muốn, đủ bình yên để tận hưởng những điều tốt đẹp của bạn HÀ BẢO THY NHÁ</p>
+        <div class="wish-divider">✦ ✦ ✦</div>
+        <span class="signature">HAPPY BIRTHDAY — NGUYỄN HÀ BẢO THY VÀ LỜI CHÚC CHÂN THÀNH TỪ LC</span>
+      </div>
+      <footer>
+        <a class="brand" href="#home"><span class="brand-icon">LC</span><span>SINH NHẬT VUI VẺ<b>LC 102</b></span></a>
+        <span>CRAFTED FOR A MOMENT THAT MATTERS</span>
+        <a href="#home" class="back-top">BACK TO TOP ↑</a>
+      </footer>
+    </section>
+  </main>
+</body>
+</html>
